@@ -1,0 +1,44 @@
+optimization:
+  mode: weighted_sum
+  solver: enumeration
+  w_vmaf: 0.6
+  w_bitrate: 0.4
+  pu_violation_penalty: 1000000
+  sic_fail_penalty: 10
+  delay_penalty: 10
+  rate_split_fractions: [0.0, 0.35, 0.65]
+  common_power_fraction: 0.5
+  power_scale_grid: [0.75, 1.0, 1.35]
+  fixed_layer_index: 2
+  oma_fractions:
+    pu: 0.5
+    su1: 0.25
+    su2: 0.25
+
+qoe:
+  pu_vmaf_target: 80
+  su_min_vmaf: 55
+  pu_min_rate_bps: 500000
+  su_min_rate_bps: 450000
+  su_total_max_rate_bps: 5200000
+  su_total_max_to_pu_rate_ratio: 8.0
+  pu_reference_rate_bps: 650000
+  pu_full_vmaf: 95
+  alpha_pu_qoe: 4.0
+  alpha_su_qoe: 1.0
+  beta_pu_rate: 2.0
+  beta_su_rate: 1.0
+  lambda_pu_vmaf: 1000.0
+  lambda_su_vmaf: 100.0
+  lambda_pu_rate: 1000.0
+  lambda_su_rate: 100.0
+  lambda_su_total_rate: 100.0
+
+transmission:
+  enabled: true
+  loss_model: probabilistic
+  residual_sic_fraction: 0.01
+  p_min: 0.0
+  p_max: 1.0
+  k_loss: 12.0
+  loss_vmaf_penalty: 12.0

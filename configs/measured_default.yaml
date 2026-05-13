@@ -1,0 +1,162 @@
+system:
+  num_pu: 1
+  num_su: 2
+  no_mac_layer: true
+  bandwidth_hz: 1000000
+  noise_density_dbm_hz: -174
+  noise_figure_db: 7
+  chunk_duration_s: 1.0
+  random_seed: 42
+pu:
+  power_dbm: 23
+  target_rate_bps: 650000
+  min_rate_bps: 500000
+  estimated_vmaf: 95
+  qos_hard_constraint: true
+su:
+- id: 1
+  power_dbm: 23
+  video: data/input/su1.mp4
+- id: 2
+  power_dbm: 23
+  video: data/input/su2.mp4
+channel:
+  model: rayleigh_with_pathloss
+  pathloss_exponent: 3.2
+  distances_m:
+  - 100
+  - 120
+  - 160
+  fading_seed: 42
+  time_slots: 100
+video:
+  svc_mode: svc_like_ladder_approx
+  max_resolution_policy: not_exceed_source
+  source_max_height: 1080
+  layers:
+  - name: base
+    height: 360
+    target_bitrate_kbps: 500
+    estimated_vmaf: 55
+    priority_score: 1.0
+  - name: enh_0
+    height: 480
+    target_bitrate_kbps: 500
+    estimated_vmaf: 68
+    priority_score: 0.75
+  - name: enh_1
+    height: 720
+    target_bitrate_kbps: 1500
+    estimated_vmaf: 78
+    priority_score: 0.5
+  - name: enh_2
+    height: 1080
+    target_bitrate_kbps: 3000
+    estimated_vmaf: 92
+    priority_score: 0.25
+  user_layers:
+    su1:
+    - name: base
+      height: 360
+      target_bitrate_kbps: 463.874
+      estimated_vmaf: 60.179
+      priority_score: 1.0
+      encoded_file_path: data/encoded/su1_base_360p.mp4
+    - name: enh_0
+      height: 480
+      target_bitrate_kbps: 0.874
+      estimated_vmaf: 69.675
+      priority_score: 0.75
+      encoded_file_path: data/encoded/su1_enh_0_480p.mp4
+    - name: enh_1
+      height: 720
+      target_bitrate_kbps: 941.037
+      estimated_vmaf: 85.243
+      priority_score: 0.5
+      encoded_file_path: data/encoded/su1_enh_1_720p.mp4
+    - name: enh_2
+      height: 1080
+      target_bitrate_kbps: 1405.625
+      estimated_vmaf: 93.851
+      priority_score: 0.25
+      encoded_file_path: data/encoded/su1_enh_2_1080p.mp4
+    su2:
+    - name: base
+      height: 360
+      target_bitrate_kbps: 510.699
+      estimated_vmaf: 39.799
+      priority_score: 1.0
+      encoded_file_path: data/encoded/su2_base_360p.mp4
+    - name: enh_0
+      height: 480
+      target_bitrate_kbps: 0.0
+      estimated_vmaf: 56.46
+      priority_score: 0.75
+      encoded_file_path: data/encoded/su2_enh_0_480p.mp4
+    - name: enh_1
+      height: 720
+      target_bitrate_kbps: 1025.639
+      estimated_vmaf: 77.25
+      priority_score: 0.5
+      encoded_file_path: data/encoded/su2_enh_1_720p.mp4
+    - name: enh_2
+      height: 1080
+      target_bitrate_kbps: 1535.023
+      estimated_vmaf: 88.753
+      priority_score: 0.25
+      encoded_file_path: data/encoded/su2_enh_2_1080p.mp4
+  metrics_source: ffmpeg_libvmaf_measured
+  measured_from_config: configs/default.yaml
+optimization:
+  mode: weighted_sum
+  solver: enumeration
+  w_vmaf: 0.6
+  w_bitrate: 0.4
+  pu_violation_penalty: 1000000
+  sic_fail_penalty: 10
+  delay_penalty: 10
+  rate_split_fractions:
+  - 0.0
+  - 0.35
+  - 0.65
+  common_power_fraction: 0.5
+  power_scale_grid:
+  - 0.75
+  - 1.0
+  - 1.35
+  fixed_layer_index: 2
+  oma_fractions:
+    pu: 0.5
+    su1: 0.25
+    su2: 0.25
+qoe:
+  pu_vmaf_target: 80
+  su_min_vmaf: 55
+  pu_min_rate_bps: 500000
+  su_min_rate_bps: 450000
+  su_total_max_rate_bps: 5200000
+  su_total_max_to_pu_rate_ratio: 8.0
+  pu_reference_rate_bps: 650000
+  pu_full_vmaf: 95
+  alpha_pu_qoe: 4.0
+  alpha_su_qoe: 1.0
+  beta_pu_rate: 2.0
+  beta_su_rate: 1.0
+  lambda_pu_vmaf: 1000.0
+  lambda_su_vmaf: 100.0
+  lambda_pu_rate: 1000.0
+  lambda_su_rate: 100.0
+  lambda_su_total_rate: 100.0
+transmission:
+  enabled: true
+  loss_model: probabilistic
+  residual_sic_fraction: 0.01
+  p_min: 0.0
+  p_max: 1.0
+  k_loss: 12.0
+  loss_vmaf_penalty: 12.0
+output:
+  csv_dir: results/csv
+  plot_dir: results/plots
+  degraded_dir: results/degraded
+  report_dir: results/reports

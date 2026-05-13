@@ -1,0 +1,6 @@
+channel:
+  model: rayleigh_with_pathloss
+  pathloss_exponent: 3.2
+  distances_m: [100, 120, 160]
+  fading_seed: 42
+  time_slots: 100

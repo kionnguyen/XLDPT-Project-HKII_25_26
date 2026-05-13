@@ -1,0 +1,132 @@
+video_encode:
+  encoded_dir: data/encoded_step3
+  vmaf_dir: results/vmaf_step3
+  csv_path: results/video_layer_allocation_step3/csv/measured_step3_video_ladder.csv
+  measured_config_path: configs/video_layer_allocation_step3_measured.yaml
+  users:
+  - user_id: PU9
+    role: PU
+    video: data/input/pu9.mp4
+    layers:
+    - base
+  - user_id: PU5
+    role: PU
+    video: data/input/pu5.mp4
+    layers:
+    - base
+  - user_id: SU4
+    role: SU
+    video: data/input/su4.mp4
+    layers:
+    - base
+    - enh_0
+    - enh_1
+    - enh_2
+  - user_id: SU11
+    role: SU
+    video: data/input/su11.mp4
+    layers:
+    - base
+    - enh_0
+    - enh_1
+    - enh_2
+video_layer_allocation:
+  include_pu: true
+  vmaf_min: 50.0
+  pu_vmaf_min: 60.0
+  strict_vmaf_min: true
+  require_phy_feasible: true
+  fairness_penalty_lambda: 0.0
+  default_weight: 1.0
+  user_weights: {}
+video:
+  svc_mode: svc_like_ladder_approx
+  max_resolution_policy: not_exceed_source
+  source_max_height: 1080
+  layers:
+  - name: base
+    height: 360
+    target_bitrate_kbps: 500
+    estimated_vmaf: 55
+    priority_score: 1.0
+  - name: enh_0
+    height: 480
+    target_bitrate_kbps: 500
+    estimated_vmaf: 68
+    priority_score: 0.75
+  - name: enh_1
+    height: 720
+    target_bitrate_kbps: 1500
+    estimated_vmaf: 78
+    priority_score: 0.5
+  - name: enh_2
+    height: 1080
+    target_bitrate_kbps: 3000
+    estimated_vmaf: 92
+    priority_score: 0.25
+  user_layers:
+    PU9:
+    - name: base
+      height: 360
+      target_bitrate_kbps: 422.981
+      estimated_vmaf: 95.199
+      priority_score: 1.0
+      encoded_file_path: data/encoded_step3/PU9_base_360p.mp4
+    PU5:
+    - name: base
+      height: 360
+      target_bitrate_kbps: 405.39
+      estimated_vmaf: 95.331
+      priority_score: 1.0
+      encoded_file_path: data/encoded_step3/PU5_base_360p.mp4
+    SU4:
+    - name: base
+      height: 360
+      target_bitrate_kbps: 463.087
+      estimated_vmaf: 60.157
+      priority_score: 1.0
+      encoded_file_path: data/encoded_step3/SU4_base_360p.mp4
+    - name: enh_0
+      height: 480
+      target_bitrate_kbps: 0.0
+      estimated_vmaf: 69.533
+      priority_score: 0.75
+      encoded_file_path: data/encoded_step3/SU4_enh_0_480p.mp4
+    - name: enh_1
+      height: 720
+      target_bitrate_kbps: 926.905
+      estimated_vmaf: 85.17
+      priority_score: 0.5
+      encoded_file_path: data/encoded_step3/SU4_enh_1_720p.mp4
+    - name: enh_2
+      height: 1080
+      target_bitrate_kbps: 1386.551
+      estimated_vmaf: 93.832
+      priority_score: 0.25
+      encoded_file_path: data/encoded_step3/SU4_enh_2_1080p.mp4
+    SU11:
+    - name: base
+      height: 360
+      target_bitrate_kbps: 511.143
+      estimated_vmaf: 39.773
+      priority_score: 1.0
+      encoded_file_path: data/encoded_step3/SU11_base_360p.mp4
+    - name: enh_0
+      height: 480
+      target_bitrate_kbps: 0.0
+      estimated_vmaf: 56.39
+      priority_score: 0.75
+      encoded_file_path: data/encoded_step3/SU11_enh_0_480p.mp4
+    - name: enh_1
+      height: 720
+      target_bitrate_kbps: 1027.602
+      estimated_vmaf: 77.245
+      priority_score: 0.5
+      encoded_file_path: data/encoded_step3/SU11_enh_1_720p.mp4
+    - name: enh_2
+      height: 1080
+      target_bitrate_kbps: 1535.705
+      estimated_vmaf: 88.743
+      priority_score: 0.25
+      encoded_file_path: data/encoded_step3/SU11_enh_2_1080p.mp4
+  metrics_source: ffmpeg_libvmaf_measured_step3

@@ -1,0 +1,18 @@
+admission_multiuser:
+  n_pu: 10
+  n_su_values: [20]
+  primary_rates: [0.5, 1.0]
+  secondary_rate_start: 0.0
+  secondary_rate_stop: 5.0
+  secondary_rate_step: 0.5
+  trials: 200
+  random_seed: 42
+  step2_primary_rate: 1.0
+  step2_secondary_rate: 1.0
+  step2_trial: 0
+  matrix_bandwidth_mhz: 1.0
+
+rate_feasibility:
+  snr_db_start: 7.0
+  snr_db_stop: 20.0
+  snr_db_step: 1.0
