@@ -20,20 +20,3 @@ Step 2: CR-RSMA power allocation
 Step 3: Video layer allocation
   -> chọn lớp video theo throughput SU và VMAF
 ```
-
-## Cấu trúc code
-
-```text
-src/
-  phy/                         # capacity, SIC, CR-RSMA helpers
-  app/                         # video ladder, VMAF helper, reconstruction helper
-  steps/
-    admission/                 # Step 1: PU-SU pairing/admission
-    power_allocation/          # Step 2: power allocation + inter-pair interference
-    video_layer_allocation/    # Step 3: video layer selection by VMAF
-
-configs/                       # YAML configs for each step
-tests/                         # focused unit tests
-requirements.txt               # Python dependencies
-```
-
